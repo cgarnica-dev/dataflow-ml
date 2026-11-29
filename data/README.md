@@ -23,13 +23,25 @@ Entradas verificadas (SHA-256):
 Salida regenerada: 273.156 filas, 206 cantones, 2022-01-01 a 2025-08-18,
 7.283 positivos, 13 columnas. SHA-256 de la ejecución de referencia:
 `f585afec53ee8d781febb361a706d72e3c35b90ab4fb39a69ade0ae3e1597b8d`.
-El hash del CSV puede variar por versiones de pandas/formato de escritura.
+El hash del CSV puede variar por versiones de pandas/formato de escritura y los
+finales de línea LF/CRLF. La validación de contenido se realiza además con las
+pruebas de integridad del snapshot.
+
+## Disponibilidad y procedencia
+
+El snapshot de riesgo está versionado en el commit `a000a1b` en la rama del PR #8.
+Los dos CSV de entrada no están versionados; solicitar los originales al equipo
+y comprobar los hashes de referencia antes de regenerar el dataset.
+Pendiente: confirmar un enlace de acceso autorizado, fecha de extracción y
+condiciones de redistribución de las fuentes. No se presume permiso por el hecho
+de que un archivo esté disponible en el repositorio.
 
 Fuentes previstas por los notebooks: SNGR y archivo histórico Open-Meteo.
 La fecha exacta de extracción y los permisos de redistribución deben
 confirmarse con el equipo. El resultado demuestra integración de los datos
 disponibles, no validación predictiva ni consulta nueva a las APIs.
 
-Una vez confirmados procedencia, permisos y ausencia de información personal,
-el equipo puede autorizar agregar **solo** el snapshot preparado; no agregar
-todos los datos raw o procesados. No usar `git add -f data/`.
+El equipo debe confirmar procedencia, permisos y ausencia de información personal
+antes de aprobar la publicación del snapshot o distribuir las entradas. Si las
+condiciones no permiten la publicación, coordinar la retirada del archivo con
+el propietario del repositorio. No agregar todos los datos raw o procesados. No usar `git add -f data/`.

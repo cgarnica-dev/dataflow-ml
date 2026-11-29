@@ -47,11 +47,13 @@ ML 06 trabaja con la variable binaria `incendio` a nivel cantón-día.
 
 ### Reproducir el avance
 
-Requisitos: Python 3, pandas, numpy, matplotlib, scikit-learn, requests.
+Requisitos: Python 3 y las dependencias directas de [requirements.txt](requirements.txt).
+Usar un entorno virtual separado y registrar las versiones instaladas al validar una entrega.
+La integración se comprobó con Python 3.12 y 3.14; esto no implica que todos los notebooks completos se hayan ejecutado en ambas versiones.
 Para reproducir los notebooks completos, se recomienda Google Colab; BD 01 requiere acceso a la API; BD 04 utiliza el archivo de clima local si está disponible y, en caso contrario, consulta Open-Meteo. BD 01/02/03 y ML 04/05 mantienen sus rutas
 de Colab existentes (`/content/data/`).
 
-1. Clonar el repositorio y seleccionar la rama o commit de trabajo.
+1. Clonar el repositorio y seleccionar la rama o commit de trabajo. Desde la raíz, instalar las dependencias:
 2. En Colab, ejecutar BD 01 y 02 en orden, o recuperar el CSV limpio original.
 3. Ejecutar BD 04. Guarda el CSV de riesgo en la carpeta `data/processed/` del
    mismo directorio raíz que usa ML 06. Si se usan sesiones independientes,
@@ -64,10 +66,20 @@ de Colab existentes (`/content/data/`).
    - `clima_cantones_2022-01-01_2025-08-18.csv` (archivo meteorológico previamente descargado).
 
 ```bash
-python -m pip install pandas
+# En Windows (Git Bash):
+python -m venv .venv
+source .venv/Scripts/activate
+# En Linux/macOS, usar source .venv/bin/activate en su lugar.
+python -m pip install -r requirements.txt
+python -m pip check
 python -m unittest discover -s tests -v
 python tests/validate_cached_flow.py
 ```
+
+Las pruebas unitarias incluyen controles sobre el snapshot publicado y pueden ejecutarse
+con un clon del repositorio sin descargar los otros CSV. Para el recorrido completo
+se requieren ambas entradas indicadas arriba; solicitar al equipo acceso autorizado
+(ver [data/README.md](data/README.md)).
 
 El último comando ejecuta las celdas existentes de BD 04 con clima local validado,
 genera o reemplaza el CSV de riesgo, carga ese mismo resultado mediante ML 06 y
@@ -115,9 +127,11 @@ evidencias/    registro de aportes y capturas
 ## Colaboración
 
 La rama `main` se conserva como referencia y `develop` como rama de integración.
-Crear features desde `develop`, abrir PR hacia `develop`, vincular el issue #7
-y la tarjeta correspondiente del #6, y solicitar revisión de otro integrante
-antes de integrar. La integración posterior a `main` se coordina con el equipo.
+Crear features desde `develop`, abrir PR hacia `develop`, vincular el issue
+y su tarjeta correspondiente, y solicitar revisión de otro integrante
+antes de integrar. Consultar [CONTRIBUTING.md](CONTRIBUTING.md).
+La integración BD 04 → ML 06 se sigue en [issue #7](https://github.com/cgarnica-dev/dataflow-ml/issues/7),
+[PR #8](https://github.com/cgarnica-dev/dataflow-ml/pull/8) y [validación técnica](docs/validacion-issue-7.md). La integración posterior a `main` se coordina con el equipo.
 Cada integrante registra sus propios aportes reales.
 
 Los datos procesados no se versionan por defecto. Consultar [data/README.md](data/README.md)
