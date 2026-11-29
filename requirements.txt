@@ -1,0 +1,8 @@
+# Dependencias directas de los notebooks y de las pruebas.
+# El resolvedor de pip selecciona versiones compatibles con el Python utilizado.
+# Registrar las versiones instaladas al validar una entrega.
+pandas>=2.2.3,<4
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+requests>=2.31,<3
