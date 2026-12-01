@@ -29,19 +29,68 @@ pruebas de integridad del snapshot.
 
 ## Disponibilidad y procedencia
 
-El snapshot de riesgo está versionado en el commit `a000a1b` en la rama del PR #8.
-Los dos CSV de entrada no están versionados; solicitar los originales al equipo
-y comprobar los hashes de referencia antes de regenerar el dataset.
-Pendiente: confirmar un enlace de acceso autorizado, fecha de extracción y
-condiciones de redistribución de las fuentes. No se presume permiso por el hecho
-de que un archivo esté disponible en el repositorio.
+El snapshot de riesgo está versionado desde el commit
+`a000a1b` en la rama del PR #8.
 
-Fuentes previstas por los notebooks: SNGR y archivo histórico Open-Meteo.
-La fecha exacta de extracción y los permisos de redistribución deben
-confirmarse con el equipo. El resultado demuestra integración de los datos
-disponibles, no validación predictiva ni consulta nueva a las APIs.
+Los dos CSV de entrada permanecen fuera del repositorio.
+Su acceso y distribución están sujetos a la confirmación
+de las condiciones de uso de las fuentes.
 
-El equipo debe confirmar procedencia, permisos y ausencia de información personal
-antes de aprobar la publicación del snapshot o distribuir las entradas. Si las
-condiciones no permiten la publicación, coordinar la retirada del archivo con
-el propietario del repositorio. No agregar todos los datos raw o procesados. No usar `git add -f data/`.
+## Fuentes y licencias
+
+Fecha de verificación: 01/12/2026.
+
+### Secretaría Nacional de Gestión de Riesgos (SNGR)
+
+Fuentes oficiales:
+
+- [Eventos históricos](https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/Hosted/eventos_historicos/FeatureServer/0)
+- [Incendios forestales 2025](https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/Hosted/incendios_forestales_2025_shp/FeatureServer/0)
+
+Se confirmó el acceso público a ambas capas mediante
+ArcGIS REST Services.
+
+El campo Copyright Text se encuentra vacío en ambos
+servicios. No se identificó una licencia explícita de
+redistribución.
+
+Estado: permisos de redistribución pendientes de
+confirmación institucional.
+
+### Open-Meteo
+
+- Fuente: https://open-meteo.com/
+- Licencia de los datos: CC BY 4.0.
+- Condiciones: https://open-meteo.com/en/license
+- Licencia: https://creativecommons.org/licenses/by/4.0/
+
+Los datos meteorológicos fueron procesados e integrados
+por el equipo ForestGuard con registros de incendios
+forestales.
+
+Se deberá incluir la atribución a los proveedores
+meteorológicos correspondientes.
+
+## Consideraciones de publicación
+
+El dataset combinado tiene finalidad académica y
+experimental.
+
+La licencia de Open-Meteo no resuelve por sí sola los
+permisos correspondientes a los datos de la SNGR.
+
+Pendientes:
+
+- Confirmar las fechas exactas de extracción.
+- Confirmar permisos de redistribución de la SNGR.
+- Confirmar las atribuciones de los proveedores.
+- Facilitar acceso autorizado a los CSV de entrada.
+- Verificar la ausencia de información personal.
+- Coordinar con el propietario del repositorio las
+  condiciones de publicación del snapshot.
+
+No agregar indiscriminadamente datos raw o procesados.
+No utilizar `git add -f data/`.
+
+El resultado demuestra integración de datos, no
+validación predictiva ni aptitud para uso operativo.

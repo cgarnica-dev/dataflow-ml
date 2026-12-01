@@ -6,7 +6,7 @@
 - Issue: [#7](https://github.com/cgarnica-dev/dataflow-ml/issues/7).
 - PR: [#8](https://github.com/cgarnica-dev/dataflow-ml/pull/8), dirigido a develop.
 - Commits iniciales: `2081b68` (integración), `2ac58c4` (documentación), `a000a1b` (snapshot).
-- Revisión e integración: consultar el estado real en el PR; no se da por aprobado en este documento.
+- Revisión e integración: aprobación técnica condicionada del Scrum Master y del Product Owner. Integración y aceptación final pendientes.
 
 ## Resultados de referencia
 
@@ -38,16 +38,37 @@ Ejecutar `python tests/validate_cached_flow.py` desde la raíz (ver README).
 Conservar los hashes de entradas y salida y contrastar los resultados al
 repetir la ejecución en la versión publicada.
 
-## Pendientes para completar el issue
+## Revisión e integración
 
-1. Confirmar permisos de redistribución y procedencia de los datos con el equipo.
-2. Facilitar el acceso autorizado a los dos CSV de entrada para la repetición independiente del flujo.
-3. Registrar revisión de otro integrante y evidencias reales de ramas, commits
-   y máximo dos capturas de demostración, con hash de versión.
-4. Obtener aprobación del Product Owner antes del cierre.
+Fecha de actualización: 01/12/2026.
 
-El modelo de riesgo no está validado para uso operativo. Esta prueba no
-entrena el modelo ni ejecuta nuevamente la API.
+### Revisiones realizadas
+
+- Scrum Master: aprobación técnica condicionada.
+- Product Owner (@cgarnica-dev): aprobación del avance técnico sobre
+  la versión `173da2a6614c5a4a6d11670ba412458bea12921c`.
+- Validación independiente del snapshot: aprobada.
+- Pruebas automatizadas independientes: 4/4 aprobadas.
+- Verificación de las fuentes oficiales SNGR: realizada.
+- Licencia de los datos Open-Meteo: CC BY 4.0 verificada.
+
+### Pendientes para completar el issue
+
+1. Confirmar los permisos de redistribución de la SNGR.
+2. Confirmar las condiciones de publicación del dataset
+   combinado y las atribuciones correspondientes.
+3. Facilitar acceso autorizado a los CSV de entrada.
+4. Completar la regeneración independiente del recorrido
+   BD 04 -> ML 06.
+5. Obtener la aceptación final del Product Owner.
+6. Confirmar fecha de extracción de los datos.
+
+El issue #7 permanece abierto hasta resolver los
+impedimentos registrados.
+
+El modelo de riesgo no está validado para uso operativo.
+Esta prueba no entrena el modelo ni ejecuta nuevamente
+la API.
 
 ## Validación en entorno Windows
 
