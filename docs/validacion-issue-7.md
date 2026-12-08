@@ -85,3 +85,38 @@ la API.
 - Dataset: 273156 registros, 206 cantones y 0 duplicados.
 - Cobertura meteorológica: 100% para el calendario analizado.
 - Sin entrenamiento del modelo ni nuevas consultas a la API.
+
+## Validación alternativa con datos sintéticos
+
+Fecha: 07/12/2026.
+
+Ante la falta de respuesta institucional de la SNGR,
+se implementó una prueba integral reproducible que
+no requiere datos históricos ni consultas externas.
+
+Script: `tests/test_synthetic_flow.py`.
+
+| Parámetro | Resultado |
+| --- | --- |
+| Eventos sintéticos de entrada | 5 |
+| Registros generados | 12 |
+| Columnas | 13 |
+| Cantones ficticios | 2 |
+| Positivos únicos | 4 |
+| Duplicados | 0 |
+| Cobertura meteorológica | 100 % |
+| Entrenamiento (filas, variables) | (6, 10) |
+| Prueba (filas, variables) | (6, 10) |
+| Integración BD 04 → ML 06 | Exitosa |
+| Pruebas automatizadas totales | 5/5 aprobadas |
+
+Los archivos se generan en un directorio temporal,
+sin modificar los datasets históricos del repositorio.
+
+La prueba valida la integración de los módulos,
+no el rendimiento predictivo del modelo.
+
+Pendiente: reproducción independiente, aceptación
+del alcance alternativo por el Product Owner y
+resolución de las condiciones de publicación
+del snapshot histórico.

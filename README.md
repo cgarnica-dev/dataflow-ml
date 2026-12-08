@@ -105,6 +105,23 @@ subregistro, representación geográfica, balance de clases y disponibilidad
 de variables meteorológicas al momento de una predicción. El modelo no está
 validado para decisiones operativas.
 
+### Validación reproducible con datos sintéticos
+
+Para comprobar la integración BD 04 → ML 06 sin depender
+de los datasets históricos ni consultar APIs externas:
+
+```bash
+python tests/test_synthetic_flow.py -v
+```
+
+La prueba genera datos ficticios en un directorio temporal,
+ejecuta la integración meteorológica, guarda el dataset
+resultante y verifica su carga y separación temporal en
+Machine Learning.
+
+No modifica los datasets originales ni realiza entrenamiento
+o evaluación del rendimiento predictivo.
+
 ### Definition of Ready
 
 Historia con usuario y beneficio claros, criterios verificables, prioridad y dependencias definidas, fuente de datos evaluada y tarea suficientemente pequeña para el sprint.
