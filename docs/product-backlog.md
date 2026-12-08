@@ -2,6 +2,8 @@
 
 Las épicas se dividirán en historias pequeñas antes de cada sprint. Prioridad inicial propuesta por valor y dependencia.
 
+Nota de numeración: este backlog conserva la numeración inicial del Sprint 0. Desde el sprint actual, la numeración de las historias HU04 a HU07 es la del tablero de Trello (https://trello.com/b/vQmLFTf5), que es la vigente para el seguimiento. Las dos numeraciones no coinciden una a una; ante cualquier diferencia, prevalece el tablero.
+
 ## HU01 Extracción de datos
 
 Como analista de datos, quiero obtener información desde al menos una API abierta para disponer de una fuente reproducible para el análisis.
