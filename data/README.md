@@ -21,7 +21,7 @@ Entradas verificadas (SHA-256):
 - CSV meteorológico: `a19b05cc0f67b87ff2ddee68550798bda6238816a2e743f9135e50505822d23c`.
 
 Salida regenerada: 273.156 filas, 206 cantones, 2022-01-01 a 2025-08-18,
-7.283 positivos, 13 columnas. SHA-256 de la ejecución de referencia:
+7.283 positivos, 13 columnas. SHA-256 de la versión histórica almacenada en Git:
 `f585afec53ee8d781febb361a706d72e3c35b90ab4fb39a69ade0ae3e1597b8d`.
 El hash del CSV puede variar por versiones de pandas/formato de escritura y los
 finales de línea LF/CRLF. La validación de contenido se realiza además con las
@@ -29,12 +29,23 @@ pruebas de integridad del snapshot.
 
 ## Disponibilidad y procedencia
 
-El snapshot de riesgo está versionado desde el commit
-`a000a1b` en la rama del PR #8.
+Fecha de decisión: 08/12/2026.
 
-Los dos CSV de entrada permanecen fuera del repositorio.
-Su acceso y distribución están sujetos a la confirmación
-de las condiciones de uso de las fuentes.
+El dataset histórico de riesgo fue incorporado originalmente mediante el commit `a000a1b` en la rama del PR #8.
+
+Por decisión del Product Owner, el archivo `forestguard_dataset_riesgo_2022_2025.csv` se retira de la versión pública actual del repositorio mientras se documentan condiciones suficientes para su redistribución.
+
+Se conserva su identificación, procedencia, esquema, dimensiones y hashes como evidencia de las validaciones realizadas.
+
+Los cuatro datasets procesados fueron respaldados localmente por el Developer el 08/12/2026. Se verificó la igualdad de contenido entre cada archivo original y su copia de respaldo.
+
+Los datos históricos permanecen disponibles para el desarrollo local, sujetos a las condiciones de uso correspondientes. Los datos sintéticos se utilizan exclusivamente para la validación técnica y no sustituyen los históricos destinados al entrenamiento y evaluación predictiva.
+
+La carpeta `data/processed/` permanece excluida mediante `.gitignore`. No se deben forzar incorporaciones de archivos históricos al repositorio.
+
+La retirada de la versión actual no elimina las copias presentes en commits anteriores. La exposición histórica, los permisos y la reproducción independiente con datos reales se gestionan mediante el [issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
+
+Esta decisión de publicación no constituye una determinación de ilegalidad de los datos utilizados.
 
 ## Fuentes y licencias
 
@@ -79,15 +90,20 @@ experimental.
 La licencia de Open-Meteo no resuelve por sí sola los
 permisos correspondientes a los datos de la SNGR.
 
-Pendientes:
+### Pendientes de seguimiento — issue #11
 
 - Confirmar las fechas exactas de extracción.
-- Confirmar permisos de redistribución de la SNGR.
-- Confirmar las atribuciones de los proveedores.
-- Facilitar acceso autorizado a los CSV de entrada.
+- Documentar los permisos de redistribución de los datos de la SNGR.
+- Conservar la evidencia de la solicitud institucional enviada.
+- Confirmar las atribuciones de los proveedores meteorológicos.
+- Definir mecanismos de acceso autorizado a los CSV históricos.
 - Verificar la ausencia de información personal.
-- Coordinar con el propietario del repositorio las
-  condiciones de publicación del snapshot.
+- Coordinar el tratamiento de la exposición histórica del CSV en commits anteriores.
+- Completar la reproducción independiente de BD 04 → ML 06 con datos reales.
+
+Responsable de coordinación: Scrum Master, con apoyo técnico del Developer.
+
+Estos pendientes se gestionan en el [issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11), sin bloquear el alcance alternativo aprobado para el issue #7.
 
 No agregar indiscriminadamente datos raw o procesados.
 No utilizar `git add -f data/`.

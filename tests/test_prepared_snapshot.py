@@ -1,4 +1,5 @@
-"""Contrato del snapshot publicado para el issue #7, sin API ni entrenamiento."""
+
+"""Validacion opcional del dataset historico del issue #7, sin API ni entrenamiento."""
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,15 @@ class PreparedSnapshotTest(unittest.TestCase):
     def test_snapshot_contract(self):
         path = (Path(__file__).resolve().parents[1] / "data" / "processed"
                 / "forestguard_dataset_riesgo_2022_2025.csv")
+
+        if not path.exists():
+            self.skipTest(
+                "Dataset historico no distribuido. "
+                "Permisos y validacion independiente pendientes en issue #11."
+            )
+
+        self.assertTrue(path.is_file(), "La ruta historica no es un archivo.")
+
         df = pd.read_csv(path, parse_dates=["fecha"])
         self.assertEqual(df.shape, (273156, 13))
         self.assertEqual(set(df.columns), {

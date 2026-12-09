@@ -6,7 +6,8 @@
 - Issue: [#7](https://github.com/cgarnica-dev/dataflow-ml/issues/7).
 - PR: [#8](https://github.com/cgarnica-dev/dataflow-ml/pull/8), dirigido a develop.
 - Commits iniciales: `2081b68` (integración), `2ac58c4` (documentación), `a000a1b` (snapshot).
-- Revisión e integración: aprobación técnica condicionada del Scrum Master y del Product Owner. Integración y aceptación final pendientes.
+- Revisión e integración: alcance alternativo aprobado por el Product Owner el 08/12/2026. Integración y aceptación final condicionadas a los ajustes de publicación, documentación, revisión independiente y evidencias sintéticas definitivas.
+- Seguimiento de permisos y reproducción histórica: [issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
 
 ## Resultados de referencia
 
@@ -52,23 +53,26 @@ Fecha de actualización: 01/12/2026.
 - Verificación de las fuentes oficiales SNGR: realizada.
 - Licencia de los datos Open-Meteo: CC BY 4.0 verificada.
 
-### Pendientes para completar el issue
+### Actualización de criterios de cierre — 08/12/2026
 
-1. Confirmar los permisos de redistribución de la SNGR.
-2. Confirmar las condiciones de publicación del dataset
-   combinado y las atribuciones correspondientes.
-3. Facilitar acceso autorizado a los CSV de entrada.
-4. Completar la regeneración independiente del recorrido
-   BD 04 -> ML 06.
-5. Obtener la aceptación final del Product Owner.
-6. Confirmar fecha de extracción de los datos.
+El Product Owner aprobó la validación alternativa mediante datos sintéticos para demostrar la conexión técnica BD 04 → ML 06.
 
-El issue #7 permanece abierto hasta resolver los
-impedimentos registrados.
+Los pendientes relacionados con permisos, redistribución, acceso autorizado y reproducción independiente con datos históricos se trasladan al issue #11.
 
-El modelo de riesgo no está validado para uso operativo.
-Esta prueba no entrena el modelo ni ejecuta nuevamente
-la API.
+Para completar el issue #7 se establecen las siguientes condiciones:
+
+1. Retirar el CSV histórico de la versión pública actual.
+2. Conservar su identificación, procedencia y hashes.
+3. Convertir la prueba histórica en una comprobación opcional con motivo de omisión explícito.
+4. Mantener obligatorias las pruebas de integración sintética, rutas y esquema.
+5. Actualizar la documentación técnica.
+6. Obtener una nueva revisión independiente del Scrum Master desde un clon limpio.
+7. Presentar evidencias de demostración identificadas como sintéticas.
+8. Obtener la aceptación final del Product Owner.
+
+El issue #7 y el PR #8 permanecen abiertos hasta completar estas condiciones.
+
+La aceptación del alcance alternativo no acredita reproducción histórica independiente, entrenamiento, rendimiento predictivo ni aptitud para uso operativo.
 
 ## Validación en entorno Windows
 
@@ -116,7 +120,74 @@ sin modificar los datasets históricos del repositorio.
 La prueba valida la integración de los módulos,
 no el rendimiento predictivo del modelo.
 
-Pendiente: reproducción independiente, aceptación
-del alcance alternativo por el Product Owner y
-resolución de las condiciones de publicación
-del snapshot histórico.
+## Revisión independiente de la alternativa sintética
+
+Fecha: 08/12/2026.
+
+- Versión evaluada: `b65aa24`.
+- Revisor: Scrum Master.
+- Pruebas automatizadas: cinco aprobadas.
+- Demostración sintética: 12 registros, dos cantones ficticios y cuatro positivos.
+- Integración BD 04 → ML 06: exitosa.
+- Aceptación del alcance alternativo: aprobada por el Product Owner.
+
+La aceptación se basa en los resultados registrados por el Scrum Master y no implica una ejecución adicional por parte del Product Owner.
+
+## Ajustes posteriores a la decisión del Product Owner
+
+Fecha: 08/12/2026.
+
+### Cambios implementados
+
+- Respaldo de los cuatro datasets históricos y comprobación de igualdad de contenido mediante `cmp`.
+- Retirada del CSV histórico del control de versiones, conservando el archivo local.
+- Verificación de las reglas existentes de `.gitignore`.
+- Conversión de `test_prepared_snapshot.py` en una validación histórica opcional.
+- Conservación de las comprobaciones originales de esquema, dimensiones, integridad, positivos y separación temporal.
+- Mantenimiento de la prueba sintética obligatoria.
+- Mejora de compatibilidad con Pandas mediante la sustitución de `Series.dt.dayofweek` por `Series.dt.day_of_week` en BD 04.
+
+### Resultados locales del Developer
+
+| Escenario | Aprobadas | Omitidas | Errores | Tiempo |
+| --- | ---: | ---: | ---: | ---: |
+| Con dataset histórico, antes de la mejora de Pandas | 5 | 0 | 0 | 1,322 s |
+| Sin dataset histórico, antes de la mejora de Pandas | 4 | 1 | 0 | 0,402 s |
+| Con dataset histórico, después de la mejora de Pandas | 5 | 0 | 0 | 1,514 s |
+| Sin dataset histórico, después de la mejora de Pandas | 4 | 1 | 0 | 0,321 s |
+
+La omisión de la prueba histórica informa explícitamente que el dataset no se distribuye y que los permisos y la validación independiente se gestionan en el issue #11.
+
+Después de la corrección de compatibilidad, la ejecución local no presentó la advertencia de deprecación relacionada con `dayofweek`.
+
+### Resultados de la demostración sintética
+
+| Indicador | Resultado |
+| --- | --- |
+| Eventos ficticios de entrada | 5 |
+| Registros generados | 12 |
+| Columnas | 13 |
+| Cantones ficticios | 2 |
+| Positivos únicos | 4 |
+| Fechas inválidas | 0 |
+| Duplicados cantón-día | 0 |
+| Cobertura meteorológica | 100 % |
+| Conjunto de entrenamiento | 6 filas, 10 variables |
+| Conjunto de prueba | 6 filas, 10 variables |
+| Integración BD 04 → ML 06 | Exitosa |
+| Consultas nuevas a APIs | 0 |
+| Entrenamiento del modelo | No ejecutado |
+
+Los archivos sintéticos se generan en un directorio temporal y no reemplazan los datasets históricos locales.
+
+### Revisión final pendiente
+
+- Comprobar la integración con la versión actual de develop.
+- Publicar el commit con los ajustes.
+- Registrar las evidencias sintéticas definitivas.
+- Obtener la revisión independiente del nuevo commit desde un clon limpio.
+- Obtener la aceptación final del Product Owner.
+
+Los resultados anteriores corresponden a ejecuciones locales reales. La revisión independiente del nuevo commit todavía está pendiente.
+
+El objetivo de ForestGuard se mantiene orientado a la estimación predictiva del riesgo de incendios forestales mediante datos ambientales e históricos. La validación sintética constituye una comprobación de integración y no una evaluación del rendimiento predictivo.
