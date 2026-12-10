@@ -4,6 +4,8 @@
 
 Proyecto integrador de sexto semestre orientado a diseñar, implementar y validar un pipeline que obtenga datos ambientales desde APIs, realice procesos ETL en Google Colab, compare alternativas de procesamiento y entrene modelos de Machine Learning para estimar el nivel de riesgo de incendios forestales. Los resultados se presentarán mediante visualizaciones y un dashboard, junto con una evaluación de seguridad y una propuesta de valor de negocio.
 
+**Entregables del curso:** [forestguard-entregables](https://github.com/JoseVillasol/forestguard-entregables) (repositorio privado, acceso solo por invitación).
+
 ## Autores y roles Scrum
 
 | Integrante | Rol | Responsabilidad |
