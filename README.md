@@ -46,6 +46,77 @@ ML 06 trabaja con la variable binaria `incendio` a nivel cantón-día.
 | ML 06 | CSV de riesgo | Preparación temporal y evaluación experimental |
 
 
+### Fuentes de datos y condiciones de uso
+
+#### Secretaría Nacional de Gestión de Riesgos (SNGR)
+
+Los registros históricos de incendios forestales se obtienen
+mediante los servicios oficiales ArcGIS REST de la SNGR:
+
+- [Eventos históricos](https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/Hosted/eventos_historicos/FeatureServer/0).
+- [Incendios forestales 2025](https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/Hosted/incendios_forestales_2025_shp/FeatureServer/0).
+
+En la revisión de fuentes del 01/12/2026 no se identificó
+una licencia explícita de redistribución en las capas consultadas.
+El acceso público no implica automáticamente autorización
+para redistribuir los datos.
+
+No se ha recibido respuesta a la solicitud de autorización de redistribución; por tanto, el equipo no cuenta con una autorización expresa confirmada.
+
+Por decisión del Product Owner, los datasets históricos
+no se redistribuyen mediante el repositorio público.
+
+#### Open-Meteo
+
+Los datos meteorológicos se obtienen mediante Open-Meteo.
+
+- Fuente: https://open-meteo.com/
+- Licencia de los datos: CC BY 4.0.
+- Condiciones del servicio: https://open-meteo.com/en/terms
+- Información de licencia y atribución: https://open-meteo.com/en/license
+- Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+La licencia permite reutilizar los datos con la atribución
+correspondiente e identificación de las modificaciones realizadas.
+
+El servicio gratuito de la API está destinado a usos no
+comerciales y está sujeto a sus límites de consulta.
+Un eventual uso comercial deberá cumplir las condiciones
+del servicio correspondiente.
+
+La licencia de Open-Meteo no resuelve los permisos de
+redistribución de los registros procedentes de la SNGR.
+
+#### Descarga individual y reproducibilidad
+
+Cada integrante debe obtener los registros históricos directamente
+desde las fuentes oficiales, conforme a sus condiciones de acceso
+y uso, mediante el notebook:
+
+[`01_extraccion_datos.ipynb`](notebooks/Big%20Data/01_extraccion_datos.ipynb).
+
+El flujo de reproducción comprende:
+
+1. BD 01: extracción de registros desde las fuentes oficiales.
+2. BD 02: limpieza y transformación de los registros.
+3. BD 03: análisis exploratorio.
+4. BD 04: integración meteorológica y generación del dataset de riesgo.
+5. ML 06: preparación temporal y desarrollo del modelo de riesgo.
+
+Los archivos descargados y procesados se mantienen localmente
+en `data/raw/` y `data/processed/`, excluidos mediante `.gitignore`.
+
+Cada ejecución debe registrar la fecha de extracción, versión
+del código, fuentes, hashes, dimensiones, resultados y errores.
+
+Las diferencias respecto a los resultados históricos de referencia
+deben documentarse, considerando posibles actualizaciones de las fuentes.
+
+Consultar [data/README.md](data/README.md) y el
+[issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11)
+para el seguimiento de permisos y reproducción independiente.
+
+
 ### Reproducir el avance
 
 Requisitos: Python 3 y las dependencias directas de
@@ -203,3 +274,10 @@ Los datos históricos y procesados no se distribuyen en la versión pública act
 Consultar [data/README.md](data/README.md) y el [issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11) antes de compartir o publicar datasets.
 
 La retirada del archivo histórico no modifica el objetivo predictivo de ForestGuard ni sustituye los datos reales por datos sintéticos para el entrenamiento del modelo.
+
+
+## Validación y reproducción de datos históricos — Issue #11
+
+- [Resultados de validación técnica](docs/validacion-issue-11.md).
+- [Procedimiento de reproducción](docs/reproduccion-datos-historicos.md).
+- [Seguimiento del issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
