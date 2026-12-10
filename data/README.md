@@ -65,8 +65,21 @@ El campo Copyright Text se encuentra vacío en ambos
 servicios. No se identificó una licencia explícita de
 redistribución.
 
-Estado: permisos de redistribución pendientes de
-confirmación institucional.
+
+**Estado de la solicitud: sin respuesta institucional.**
+
+No se ha recibido respuesta a la solicitud de autorización de redistribución; por tanto, el equipo no cuenta con una autorización expresa confirmada.
+
+El Product Owner aceptó mantener esta limitación documentada
+y no redistribuir los datasets históricos mediante el repositorio.
+
+Cada integrante deberá obtener los registros directamente
+desde las fuentes oficiales mediante BD 01, conforme a las
+condiciones de acceso y uso aplicables.
+
+El seguimiento de la solicitud y de la reproducción independiente
+se mantiene en el issue #11.
+
 
 ### Open-Meteo
 
@@ -74,6 +87,14 @@ confirmación institucional.
 - Licencia de los datos: CC BY 4.0.
 - Condiciones: https://open-meteo.com/en/license
 - Licencia: https://creativecommons.org/licenses/by/4.0/
+
+El servicio gratuito de la API está destinado a usos no
+comerciales y está sujeto a sus límites de consulta.
+
+Condiciones del servicio: https://open-meteo.com/en/terms
+
+La reutilización de los datos requiere atribución conforme
+a CC BY 4.0 e identificación de las modificaciones realizadas.
 
 Los datos meteorológicos fueron procesados e integrados
 por el equipo ForestGuard con registros de incendios
