@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ForestGuard: análisis experimental de incendios forestales en Ecuador.">
+    <title>ForestGuard | Incendios forestales en Ecuador</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <div>
+            <span class="eyebrow">ECUADOR</span>
+            <h1>ForestGuard</h1>
+            <p>Análisis de incendios forestales en Ecuador</p>
+        </div>
+        <span id="system-status" class="status" role="status">
+            Cargando información...
+        </span>
+    </div>
+</header>
+
+<nav class="navigation" aria-label="Navegación principal">
+    <div class="container nav-content">
+        <a href="#resumen">Inicio</a>
+        <a href="#consulta">Consulta</a>
+        <a href="#modelos">Modelos</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer">API</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section id="resumen">
+        <span class="section-label">FORESTGUARD</span>
+        <h2>Análisis de incendios forestales</h2>
+
+        <div class="metrics-grid">
+            <article class="card">
+                <p>Cantones analizados</p>
+                <strong id="total-cantones">—</strong>
+                <small>Cobertura del dataset</small>
+            </article>
+
+            <article class="card">
+                <p>Modelos disponibles</p>
+                <strong id="total-modelos">—</strong>
+                <small>Machine Learning</small>
+            </article>
+
+            <article class="card">
+                <p>ROC-AUC</p>
+                <strong id="auc">—</strong>
+                <small>Desempeño del modelo de riesgo</small>
+            </article>
+
+            <article class="card">
+                <p>Recall</p>
+                <strong id="recall">—</strong>
+                <small>Capacidad de detección</small>
+            </article>
+        </div>
+
+        <div class="notice">
+            Los resultados se basan en datos históricos
+            y no constituyen alertas oficiales.
+        </div>
+    </section>
+
+    <section id="consulta">
+        <span class="section-label">CONSULTA</span>
+        <h2>Consultar un territorio</h2>
+
+        <div class="panel">
+            <form id="query-form">
+                <div class="form-grid">
+                    <div>
+                        <label for="provincia">Provincia</label>
+                        <select id="provincia" required></select>
+                    </div>
+
+                    <div>
+                        <label for="canton">Cantón</label>
+                        <select id="canton" required></select>
+                    </div>
+
+                    <div>
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                </div>
+
+                <p id="periodo" class="muted"></p>
+
+                <button id="consultar" type="submit" disabled>
+                    Consultar resultados
+                </button>
+            </form>
+        </div>
+
+        <p id="query-status" role="status" aria-live="polite"></p>
+
+        <div class="results-grid">
+            <article class="panel">
+                <span class="section-label">ML 06</span>
+                <h3>Riesgo de incendio</h3>
+                <div id="risk-result" class="result">
+                    Selecciona una provincia, un cantón y una fecha.
+                </div>
+            </article>
+
+            <article class="panel">
+                <span class="section-label">ML 04 / ML 05</span>
+                <h3>Afectación estimada</h3>
+                <div id="impact-result" class="result">
+                    Disponible cuando existe un incendio registrado.
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="modelos">
+        <span class="section-label">MODELOS</span>
+        <h2>Rendimiento de los modelos</h2>
+        <p class="muted">
+            Evaluación con datos de 2025.
+        </p>
+        <div id="model-cards" class="models-grid"></div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <strong>ForestGuard</strong>
+        <p>Ingeniería en Sistemas de Información · UIDE</p>
+        <small>Proyecto Integrador · Sexto semestre.</small>
+    </div>
+</footer>
+
+</body>
+</html>

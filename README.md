@@ -148,9 +148,9 @@ python -m unittest discover -s tests -v
 python tests/test_synthetic_flow.py -v
 ```
 
-La suite incluye cuatro pruebas obligatorias y una validación
-histórica opcional. Sin el CSV histórico, se esperan cuatro
-pruebas aprobadas, una omitida y cero errores.
+La suite actual incluye 24 pruebas automatizadas.
+La validación del snapshot histórico es opcional cuando
+no se dispone del archivo correspondiente.
 
 Los datos sintéticos se generan temporalmente y se utilizan
 exclusivamente para comprobar la integración técnica, sin sustituir
@@ -187,8 +187,9 @@ Para ejecutar los notebooks completos se recomienda Google Colab.
 BD 01 requiere acceso a la API y BD 04 puede consultar Open-Meteo
 si no dispone de clima local.
 
-BD 01/02/03 y ML 04/05 mantienen sus rutas de Colab existentes
-(`/content/data/`).
+ML 04, ML 05 y ML 06 utilizan una raíz común configurable
+mediante FORESTGUARD_ROOT. Requieren una copia completa
+del repositorio y acceso autorizado a los datasets locales.
 
 Si se utilizan sesiones independientes, transferir el CSV de
 riesgo autorizado conservando su nombre exacto.
@@ -253,10 +254,11 @@ Criterios satisfechos, ejecución reproducible validada, revisión de otro integ
 ```text
 docs/          alcance, backlog y acuerdos
 notebooks/     notebooks Big Data y Machine Learning
-src/           espacio para componentes reutilizables
-tests/         pruebas de conexión y validación de entrada
+src/           entrenamiento, características y API REST
+tests/         pruebas automatizadas de datos, ML y API
 data/          instrucciones de manejo de datos
 evidencias/    registro de aportes y capturas
+frontend/      interfaz web HTML, CSS y JavaScript
 ```
 
 ## Colaboración
@@ -281,3 +283,148 @@ La retirada del archivo histórico no modifica el objetivo predictivo de ForestG
 - [Resultados de validación técnica](docs/validacion-issue-11.md).
 - [Procedimiento de reproducción](docs/reproduccion-datos-historicos.md).
 - [Seguimiento del issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
+
+## Integración de modelos predictivos — HU-05
+
+ForestGuard integra tres modelos de Machine Learning
+mediante una API REST desarrollada con FastAPI y una
+interfaz web construida con HTML, CSS y JavaScript.
+
+### Modelos implementados
+
+| Modelo | Algoritmo seleccionado | Criterio de selección |
+|---|---|---|
+| ML 04: hectáreas afectadas | Random Forest + log1p | MAE |
+| ML 05: nivel de afectación | Random Forest | F1 macro |
+| ML 06: riesgo de incendio | Regresión Logística | Average Precision y umbral F2 |
+
+El protocolo actualizado utiliza entrenamiento de 2022 a 2023,
+validación durante 2024 y evaluación retrospectiva de 2025.
+
+ML 06 incorpora veinte variables predictoras, incluyendo
+rezagos meteorológicos, ventanas históricas de 7 y 30 días,
+variables geográficas y codificación temporal cíclica.
+
+### Resultados de evaluación de 2025
+
+| Modelo | Métrica | Resultado |
+|---|---|---:|
+| ML 04 | MAE | 2,95021 ha |
+| ML 04 | RMSE | 10,53492 ha |
+| ML 04 | R² | 0,05564 |
+| ML 05 | F1 macro | 0,47957 |
+| ML 05 | Balanced Accuracy | 0,65985 |
+| ML 06 | ROC-AUC | 0,906093 |
+| ML 06 | Average Precision | 0,210253 |
+| ML 06 | Recall | 0,550459 |
+| ML 06 | Precision | 0,105018 |
+| ML 06 | Brier Score | 0,006145 |
+
+El modelo de riesgo identificó 180 de las 327 observaciones
+positivas registradas, con 1.534 falsos positivos y
+147 falsos negativos.
+
+El umbral utilizado es 0,057519195956562824,
+seleccionado mediante F2 en la validación de 2024.
+
+### Ejecución local del prototipo
+
+Desde la raíz del repositorio, activar el entorno virtual
+e instalar las dependencias:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+Disponer de copias locales autorizadas de los siguientes archivos
+en data/processed/:
+
+- incendios_forestales_2022_2025_limpio.csv
+- forestguard_dataset_riesgo_2022_2025.csv
+
+Si todavía no existen modelos entrenados, generarlos mediante:
+
+```bash
+python -m src.train_impact
+python -m src.train_risk
+```
+
+Los modelos y sus métricas se generan en models/,
+directorio excluido de Git.
+
+Iniciar el servidor local:
+
+```bash
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+- Dashboard: http://127.0.0.1:8000/
+- Documentación API: http://127.0.0.1:8000/docs
+- Estado de artefactos: http://127.0.0.1:8000/api/health
+
+### Servicios de la API
+
+| Endpoint | Función |
+|---|---|
+| GET /api/health | Comprobar disponibilidad de artefactos |
+| GET /api/modelos | Consultar métricas de los modelos |
+| GET /api/territorios | Consultar cobertura territorial y temporal |
+| GET /api/riesgo | Obtener puntuación histórica de riesgo |
+| GET /api/impacto | Consultar estimaciones de afectación |
+
+Las consultas de riesgo están disponibles desde el 31 de enero
+de 2022 hasta el 18 de agosto de 2025. El sistema identifica
+si cada observación corresponde a entrenamiento, validación
+o evaluación retrospectiva.
+
+### Validación técnica
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Validación local del 10/12/2026:
+
+- 24 pruebas automatizadas aprobadas.
+- Ejecución local de las 22 celdas de código de ML 04, ML 05 y ML 06.
+- Tiempo total medido: 240,89 segundos.
+- Reproducción de las métricas y del umbral del modelo de riesgo.
+- Verificación SHA-256 de los datasets asociados a los modelos.
+- Comprobación del contrato de variables predictoras.
+- Conservación de los artefactos originales durante la validación.
+
+Entorno utilizado: Python 3.14.5, pandas 3.1.1,
+NumPy 2.5.5, scikit-learn 1.9.1,
+joblib 1.6.0, FastAPI 0.167.0 y Uvicorn 0.56.0.
+
+Las pruebas de API emplean modelos ficticios controlados
+para validar el software sin distribuir los datos históricos.
+La ejecución de los modelos reales requiere los archivos locales.
+
+### Limitaciones
+
+- El prototipo permite consultas históricas, no pronósticos
+  operativos en tiempo real.
+- Las puntuaciones de riesgo no cuentan con calibración
+  independiente.
+- Los modelos de hectáreas y nivel de afectación se aplican
+  sobre incendios registrados.
+- El modelo de hectáreas presenta capacidad explicativa limitada.
+- El modelo de riesgo presenta una proporción elevada de
+  falsos positivos.
+- Los resultados de 2025 fueron consultados durante el desarrollo;
+  no constituyen una evaluación externa completamente ciega.
+- Las 206 categorías territoriales originales corresponden
+  a 198 pares normalizados por nombre. Su correspondencia
+  mediante códigos DPA queda pendiente de validación.
+- La ampliación con datos de 2026 constituye una mejora
+  independiente y todavía no forma parte del prototipo.
+- No se redistribuyen los datasets ni los modelos entrenados.
+- Los resultados no constituyen alertas oficiales de emergencia.
+
+Fuentes: Secretaría Nacional de Gestión de Riesgos y Open-Meteo.
+Consultar [data/README.md](data/README.md) para conocer las
+condiciones de acceso, atribución y publicación.
+
+Seguimiento: [HU-05 en Trello](https://trello.com/c/bVo6QkCa).
