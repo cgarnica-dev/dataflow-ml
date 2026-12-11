@@ -150,9 +150,11 @@ python -m unittest discover -s tests -v
 python tests/test_synthetic_flow.py -v
 ```
 
-La suite incluye cuatro pruebas obligatorias y una validación
-histórica opcional. Sin el CSV histórico, se esperan cuatro
-pruebas aprobadas, una omitida y cero errores.
+La suite incluye pruebas automatizadas de extracción,
+normalización geográfica, integridad meteorológica y
+conexión entre los módulos de ForestGuard.
+La validación del snapshot histórico es opcional cuando
+no se dispone del archivo correspondiente.
 
 Los datos sintéticos se generan temporalmente y se utilizan
 exclusivamente para comprobar la integración técnica, sin sustituir
@@ -189,8 +191,9 @@ Para ejecutar los notebooks completos se recomienda Google Colab.
 BD 01 requiere acceso a la API y BD 04 puede consultar Open-Meteo
 si no dispone de clima local.
 
-BD 01/02/03 y ML 04/05 mantienen sus rutas de Colab existentes
-(`/content/data/`).
+BD 01 y BD 02 también admiten ejecución local mediante
+FORESTGUARD_ROOT. BD 03 y ML 04/05 mantienen las rutas
+de Colab de esta versión.
 
 Si se utilizan sesiones independientes, transferir el CSV de
 riesgo autorizado conservando su nombre exacto.
@@ -283,3 +286,19 @@ La retirada del archivo histórico no modifica el objetivo predictivo de ForestG
 - [Resultados de validación técnica](docs/validacion-issue-11.md).
 - [Procedimiento de reproducción](docs/reproduccion-datos-historicos.md).
 - [Seguimiento del issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
+
+### Mejoras permanentes del procedimiento histórico
+
+Se incorporaron directamente en los notebooks BD 01,
+BD 02 y BD 04 las mejoras de paginación, normalización
+geográfica, ejecución local e integridad meteorológica.
+
+La validación del Developer obtuvo 27 pruebas aprobadas
+y reprodujo las 273.156 observaciones del dataset
+histórico de riesgo con igualdad byte a byte.
+
+El procedimiento requiere un directorio independiente
+para preservar los archivos originales.
+
+La reproducción independiente del Scrum Master y la
+aceptación del Product Owner permanecen pendientes.

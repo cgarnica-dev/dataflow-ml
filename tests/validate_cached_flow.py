@@ -8,7 +8,21 @@ import pandas as pd
 
 from test_dataset_connection import execute_cell, BD, ML, REPO, RISK
 
-os.environ["FORESTGUARD_ROOT"] = str(REPO)
+root_env = os.environ.get("FORESTGUARD_ROOT")
+
+if not root_env:
+    raise ValueError(
+        "Define FORESTGUARD_ROOT con un directorio aislado."
+    )
+
+root = Path(root_env).expanduser().resolve()
+
+if root == REPO.resolve():
+    raise ValueError(
+        "La reproduccion debe ejecutarse fuera del repositorio."
+    )
+
+os.environ["FORESTGUARD_ROOT"] = str(root)
 print("Versión Git (HEAD):", subprocess.check_output(
     ["git", "rev-parse", "--short", "HEAD"], cwd=REPO, text=True).strip())
 print("Estado:", "cambios locales sin commit" if subprocess.check_output(
