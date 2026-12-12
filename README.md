@@ -150,7 +150,9 @@ python -m unittest discover -s tests -v
 python tests/test_synthetic_flow.py -v
 ```
 
-La suite actual incluye 24 pruebas automatizadas.
+La suite incluye pruebas automatizadas de extracción,
+normalización geográfica, integridad meteorológica,
+integración de datos, características predictivas y API REST.
 La validación del snapshot histórico es opcional cuando
 no se dispone del archivo correspondiente.
 
@@ -160,29 +162,46 @@ los datos reales destinados al desarrollo predictivo.
 
 #### Modalidad 2: reproducción con datos históricos
 
-Utilizar copias locales autorizadas de los datasets originales.
+Utilizar archivos locales cuyo acceso y uso estén permitidos.
 
-1. Ejecutar BD 01 y BD 02 en Colab, conforme a las condiciones
-   de acceso de las fuentes, o recuperar el CSV limpio original.
-2. Colocar los siguientes archivos en `data/processed/`:
+Preparar un directorio independiente del repositorio:
+
+```bash
+export FORESTGUARD_ROOT="$HOME/Desktop/forestguard-reproduccion"
+
+mkdir -p "$FORESTGUARD_ROOT/data/raw"
+mkdir -p "$FORESTGUARD_ROOT/data/processed"
+mkdir -p "$FORESTGUARD_ROOT/logs"
+```
+
+1. Ejecutar BD 01 y BD 02 utilizando la misma raíz.
+2. Verificar la disponibilidad de los siguientes archivos
+   dentro de `data/processed/` del directorio independiente:
    - `incendios_forestales_2022_2025_limpio.csv`
    - `clima_cantones_2022-01-01_2025-08-18.csv`
-3. Ejecutar la validación integral:
+3. Ejecutar desde el repositorio:
 
 ```bash
 python tests/validate_cached_flow.py
 ```
 
-Este comando ejecuta las celdas de BD 04 con clima local validado,
-genera o reemplaza el CSV de riesgo, carga el resultado mediante
-ML 06 y verifica su separación temporal.
+El script ejecuta la integración BD 04 con clima local,
+genera el dataset de riesgo y comprueba su carga y
+separación temporal mediante ML 06.
 
-Conservar una copia del CSV anterior antes de ejecutarlo.
-Si falta el archivo meteorológico, el script termina con error
-y no intenta consultar la API.
+No realiza entrenamiento de modelos ni consultas nuevas
+a Open-Meteo. Si falta el archivo meteorológico, termina
+con error.
 
-BD 04 y ML 06 aceptan `FORESTGUARD_ROOT` para especificar una
-raíz común. En Colab, la raíz predeterminada es `/content`.
+El directorio independiente permite preservar los archivos
+originales del repositorio.
+
+Consultar el [procedimiento de reproducción histórica](docs/reproduccion-datos-historicos.md)
+para conocer los hashes de referencia y las limitaciones.
+
+BD 01, BD 02, BD 04 y los módulos de Machine Learning
+admiten `FORESTGUARD_ROOT` para especificar una raíz común.
+En Colab, la raíz predeterminada es `/content`.
 Localmente, abrir los notebooks desde el repositorio.
 
 Para ejecutar los notebooks completos se recomienda Google Colab.
@@ -218,8 +237,10 @@ calendario completo de 206 cantones: 273.156 registros, 13 columnas,
 7.283 observaciones positivas, 0 duplicados cantón-día y 100% de cobertura
 meteorológica dentro del calendario analizado.
 
-ML 06 cargó el archivo generado y separó 225.776 filas de 2022–2024 para
-entrenamiento y 47.380 filas de 2025 para prueba. El modelo no se entrenó
+La validación histórica original de ML 06 separó 225.776 filas de
+2022–2024 y 47.380 filas de 2025. Esta separación corresponde al
+procedimiento de integración anterior al protocolo actualizado
+de HU-05, que distingue entrenamiento, validación y prueba. El modelo no se entrenó
 en esta validación de integración. El alcance no cubre una consulta nueva
 a Open-Meteo ni prueba el desempeño predictivo. Persisten limitaciones de
 subregistro, representación geográfica, balance de clases y disponibilidad
@@ -285,6 +306,31 @@ La retirada del archivo histórico no modifica el objetivo predictivo de ForestG
 - [Resultados de validación técnica](docs/validacion-issue-11.md).
 - [Procedimiento de reproducción](docs/reproduccion-datos-historicos.md).
 - [Seguimiento del issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
+
+### Mejoras permanentes del procedimiento histórico
+
+Se incorporaron directamente en los notebooks BD 01,
+BD 02 y BD 04 las mejoras de paginación, normalización
+geográfica, ejecución local e integridad meteorológica.
+
+La validación del Developer obtuvo 27 pruebas aprobadas
+y reprodujo las 273.156 observaciones del dataset
+histórico de riesgo con igualdad byte a byte.
+
+El procedimiento requiere un directorio independiente
+para preservar los archivos originales.
+
+El Scrum Master reprodujo independientemente el flujo
+con el commit `5e89222` y obtuvo el mismo SHA-256.
+
+Se reutilizó el clima histórico de 201 cantones y se
+comprobaron cinco mediante Open-Meteo debido al límite
+de consultas del servicio.
+
+La reproducción no acredita una descarga meteorológica
+completa nueva ni el rendimiento predictivo de los modelos.
+
+La aceptación final del Product Owner permanece pendiente.
 
 ## Integración de modelos predictivos — HU-05
 
@@ -430,3 +476,22 @@ Consultar [data/README.md](data/README.md) para conocer las
 condiciones de acceso, atribución y publicación.
 
 Seguimiento: [HU-05 en Trello](https://trello.com/c/bVo6QkCa).
+
+
+### Validación posterior a la integración de ramas — 11/12/2026
+
+Tras integrar `develop` y resolver el conflicto del README en el commit
+`1f6fc9f`, Sebastián reportó **46 de 46 pruebas automatizadas aprobadas**,
+sin errores ni pruebas omitidas, dependencias sin incompatibilidades y
+comprobaciones satisfactorias de la integración BD 04 → ML 06 y de la API.
+
+Fuente: [resultado reportado por el Developer en el PR #19](https://github.com/cgarnica-dev/dataflow-ml/pull/19#issuecomment-7642140909).
+Este resultado corresponde a esa ejecución local; la actualización documental
+no implica una nueva ejecución de las pruebas por el Product Owner.
+
+Se distingue de la revisión independiente anterior de José sobre `5e89222`:
+26 pruebas aprobadas y 1 omitida por ausencia del snapshot histórico.
+La reproducción histórica reutilizó el clima de referencia de 201 cantones
+y contrastó cinco cantones en vivo. Se mantienen las limitaciones de
+redistribución de datos y de validación predictiva documentadas en el
+[issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).

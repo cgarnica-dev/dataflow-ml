@@ -475,3 +475,85 @@ del Product Owner.
 Seguimiento:
 
 https://github.com/cgarnica-dev/dataflow-ml/issues/11
+
+## 8. Incorporacion permanente de mejoras tecnicas
+
+Fecha: 10/12/2026.
+Rama: `fix/issue-11-paginacion-normalizacion`.
+Commit base: `263ae07`.
+Developer: Raul Sebastian Haro Briceno (@RauwSebHa).
+
+### Cambios implementados
+
+- BD 01: consulta de metadatos, limites del servidor,
+  ordenamiento por Object ID, paginacion y verificacion
+  de conteos antes y despues de la extraccion.
+- BD 01 y BD 02: rutas configurables mediante
+  FORESTGUARD_ROOT y ejecucion local.
+- BD 02: normalizacion geografica mediante Unicode NFKC,
+  eliminacion de espacios redundantes, casefold() y title(),
+  conservando las tildes.
+- BD 04: validacion de cobertura meteorologica,
+  cardinalidad, duplicados y valores no finitos.
+- Script de reproduccion: uso obligatorio de un directorio
+  independiente del repositorio.
+
+### Resultados de la validacion
+
+| Indicador | Resultado |
+| --- | ---: |
+| Registros historicos antes del filtro | 25.324 |
+| Incendios 2022-2024 | 11.592 |
+| Incendios 2025 | 435 |
+| Registros integrados | 12.027 |
+| Registros limpios | 12.021 |
+| Duplicados finales en BD 02 | 0 |
+| Pares geograficos antes de normalizar | 268 |
+| Pares geograficos normalizados | 206 |
+| Observaciones de riesgo | 273.156 |
+| Observaciones positivas | 7.283 |
+| Duplicados canton-dia | 0 |
+| Cobertura meteorologica | 100 % |
+| Pruebas automatizadas aprobadas | 27/27 |
+| Datasets originales preservados | 4/4 |
+
+Periodo reproducido: 01/01/2022 al 18/08/2025.
+
+SHA-256 del dataset de riesgo regenerado:
+
+`f24bf47578709d98e623234a106a503056a905b46de52949793a39122098c786`
+
+Se confirmo la igualdad byte a byte con el dataset
+historico local mediante cmp.
+
+La normalizacion reprodujo exactamente las categorias
+geograficas historicas sin utilizar el dataset anterior
+como catalogo de nombres.
+
+### Pruebas automatizadas
+
+- Cinco pruebas originales.
+- Ocho pruebas de extraccion y paginacion.
+- Ocho pruebas de normalizacion geografica.
+- Seis pruebas de integridad meteorologica.
+
+Las 27 pruebas fueron aprobadas sin errores.
+Los notebooks no contienen salidas de ejecucion.
+
+### Limitaciones vigentes
+
+- Se reutilizo el clima historico previamente validado.
+- La coincidencia exacta corresponde al dataset de riesgo,
+  no a todas las columnas del dataset limpio de incendios.
+- Las 206 categorias son combinaciones textuales de
+  provincia y canton, no una certificacion territorial.
+- No se incorporaron datos de 2026.
+- No se entrenaron nuevamente los modelos.
+- No se ha recibido respuesta a la solicitud de autorización de redistribución; por tanto, el equipo no cuenta con una autorización expresa confirmada.
+- La exposicion historica en Git permanece documentada.
+- La reproduccion independiente de Jose y la aceptacion
+  del Product Owner permanecen pendientes.
+
+Las mejoras tecnicas han sido implementadas y validadas
+localmente por el Developer, pendientes de revision e
+integracion a develop.
