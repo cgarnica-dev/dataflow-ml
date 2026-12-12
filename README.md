@@ -151,8 +151,8 @@ python tests/test_synthetic_flow.py -v
 ```
 
 La suite incluye pruebas automatizadas de extracción,
-normalización geográfica, integridad meteorológica y
-conexión entre los módulos de ForestGuard.
+normalización geográfica, integridad meteorológica,
+integración de datos, características predictivas y API REST.
 La validación del snapshot histórico es opcional cuando
 no se dispone del archivo correspondiente.
 
@@ -162,38 +162,55 @@ los datos reales destinados al desarrollo predictivo.
 
 #### Modalidad 2: reproducción con datos históricos
 
-Utilizar copias locales autorizadas de los datasets originales.
+Utilizar archivos locales cuyo acceso y uso estén permitidos.
 
-1. Ejecutar BD 01 y BD 02 en Colab, conforme a las condiciones
-   de acceso de las fuentes, o recuperar el CSV limpio original.
-2. Colocar los siguientes archivos en `data/processed/`:
+Preparar un directorio independiente del repositorio:
+
+```bash
+export FORESTGUARD_ROOT="$HOME/Desktop/forestguard-reproduccion"
+
+mkdir -p "$FORESTGUARD_ROOT/data/raw"
+mkdir -p "$FORESTGUARD_ROOT/data/processed"
+mkdir -p "$FORESTGUARD_ROOT/logs"
+```
+
+1. Ejecutar BD 01 y BD 02 utilizando la misma raíz.
+2. Verificar la disponibilidad de los siguientes archivos
+   dentro de `data/processed/` del directorio independiente:
    - `incendios_forestales_2022_2025_limpio.csv`
    - `clima_cantones_2022-01-01_2025-08-18.csv`
-3. Ejecutar la validación integral:
+3. Ejecutar desde el repositorio:
 
 ```bash
 python tests/validate_cached_flow.py
 ```
 
-Este comando ejecuta las celdas de BD 04 con clima local validado,
-genera o reemplaza el CSV de riesgo, carga el resultado mediante
-ML 06 y verifica su separación temporal.
+El script ejecuta la integración BD 04 con clima local,
+genera el dataset de riesgo y comprueba su carga y
+separación temporal mediante ML 06.
 
-Conservar una copia del CSV anterior antes de ejecutarlo.
-Si falta el archivo meteorológico, el script termina con error
-y no intenta consultar la API.
+No realiza entrenamiento de modelos ni consultas nuevas
+a Open-Meteo. Si falta el archivo meteorológico, termina
+con error.
 
-BD 04 y ML 06 aceptan `FORESTGUARD_ROOT` para especificar una
-raíz común. En Colab, la raíz predeterminada es `/content`.
+El directorio independiente permite preservar los archivos
+originales del repositorio.
+
+Consultar el [procedimiento de reproducción histórica](docs/reproduccion-datos-historicos.md)
+para conocer los hashes de referencia y las limitaciones.
+
+BD 01, BD 02, BD 04 y los módulos de Machine Learning
+admiten `FORESTGUARD_ROOT` para especificar una raíz común.
+En Colab, la raíz predeterminada es `/content`.
 Localmente, abrir los notebooks desde el repositorio.
 
 Para ejecutar los notebooks completos se recomienda Google Colab.
 BD 01 requiere acceso a la API y BD 04 puede consultar Open-Meteo
 si no dispone de clima local.
 
-BD 01 y BD 02 también admiten ejecución local mediante
-FORESTGUARD_ROOT. BD 03 y ML 04/05 mantienen las rutas
-de Colab de esta versión.
+ML 04, ML 05 y ML 06 utilizan una raíz común configurable
+mediante FORESTGUARD_ROOT. Requieren una copia completa
+del repositorio y acceso autorizado a los datasets locales.
 
 Si se utilizan sesiones independientes, transferir el CSV de
 riesgo autorizado conservando su nombre exacto.
@@ -220,8 +237,10 @@ calendario completo de 206 cantones: 273.156 registros, 13 columnas,
 7.283 observaciones positivas, 0 duplicados cantón-día y 100% de cobertura
 meteorológica dentro del calendario analizado.
 
-ML 06 cargó el archivo generado y separó 225.776 filas de 2022–2024 para
-entrenamiento y 47.380 filas de 2025 para prueba. El modelo no se entrenó
+La validación histórica original de ML 06 separó 225.776 filas de
+2022–2024 y 47.380 filas de 2025. Esta separación corresponde al
+procedimiento de integración anterior al protocolo actualizado
+de HU-05, que distingue entrenamiento, validación y prueba. El modelo no se entrenó
 en esta validación de integración. El alcance no cubre una consulta nueva
 a Open-Meteo ni prueba el desempeño predictivo. Persisten limitaciones de
 subregistro, representación geográfica, balance de clases y disponibilidad
@@ -258,10 +277,11 @@ Criterios satisfechos, ejecución reproducible validada, revisión de otro integ
 ```text
 docs/          alcance, backlog y acuerdos
 notebooks/     notebooks Big Data y Machine Learning
-src/           espacio para componentes reutilizables
-tests/         pruebas de conexión y validación de entrada
+src/           entrenamiento, características y API REST
+tests/         pruebas automatizadas de datos, ML y API
 data/          instrucciones de manejo de datos
 evidencias/    registro de aportes y capturas
+frontend/      interfaz web HTML, CSS y JavaScript
 ```
 
 ## Colaboración
@@ -300,5 +320,159 @@ histórico de riesgo con igualdad byte a byte.
 El procedimiento requiere un directorio independiente
 para preservar los archivos originales.
 
-La reproducción independiente del Scrum Master y la
-aceptación del Product Owner permanecen pendientes.
+El Scrum Master reprodujo independientemente el flujo
+con el commit `5e89222` y obtuvo el mismo SHA-256.
+
+Se reutilizó el clima histórico de 201 cantones y se
+comprobaron cinco mediante Open-Meteo debido al límite
+de consultas del servicio.
+
+La reproducción no acredita una descarga meteorológica
+completa nueva ni el rendimiento predictivo de los modelos.
+
+La aceptación final del Product Owner permanece pendiente.
+
+## Integración de modelos predictivos — HU-05
+
+ForestGuard integra tres modelos de Machine Learning
+mediante una API REST desarrollada con FastAPI y una
+interfaz web construida con HTML, CSS y JavaScript.
+
+### Modelos implementados
+
+| Modelo | Algoritmo seleccionado | Criterio de selección |
+|---|---|---|
+| ML 04: hectáreas afectadas | Random Forest + log1p | MAE |
+| ML 05: nivel de afectación | Random Forest | F1 macro |
+| ML 06: riesgo de incendio | Regresión Logística | Average Precision y umbral F2 |
+
+El protocolo actualizado utiliza entrenamiento de 2022 a 2023,
+validación durante 2024 y evaluación retrospectiva de 2025.
+
+ML 06 incorpora veinte variables predictoras, incluyendo
+rezagos meteorológicos, ventanas históricas de 7 y 30 días,
+variables geográficas y codificación temporal cíclica.
+
+### Resultados de evaluación de 2025
+
+| Modelo | Métrica | Resultado |
+|---|---|---:|
+| ML 04 | MAE | 2,95021 ha |
+| ML 04 | RMSE | 10,53492 ha |
+| ML 04 | R² | 0,05564 |
+| ML 05 | F1 macro | 0,47957 |
+| ML 05 | Balanced Accuracy | 0,65985 |
+| ML 06 | ROC-AUC | 0,906093 |
+| ML 06 | Average Precision | 0,210253 |
+| ML 06 | Recall | 0,550459 |
+| ML 06 | Precision | 0,105018 |
+| ML 06 | Brier Score | 0,006145 |
+
+El modelo de riesgo identificó 180 de las 327 observaciones
+positivas registradas, con 1.534 falsos positivos y
+147 falsos negativos.
+
+El umbral utilizado es 0,057519195956562824,
+seleccionado mediante F2 en la validación de 2024.
+
+### Ejecución local del prototipo
+
+Desde la raíz del repositorio, activar el entorno virtual
+e instalar las dependencias:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+Disponer de copias locales autorizadas de los siguientes archivos
+en data/processed/:
+
+- incendios_forestales_2022_2025_limpio.csv
+- forestguard_dataset_riesgo_2022_2025.csv
+
+Si todavía no existen modelos entrenados, generarlos mediante:
+
+```bash
+python -m src.train_impact
+python -m src.train_risk
+```
+
+Los modelos y sus métricas se generan en models/,
+directorio excluido de Git.
+
+Iniciar el servidor local:
+
+```bash
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+- Dashboard: http://127.0.0.1:8000/
+- Documentación API: http://127.0.0.1:8000/docs
+- Estado de artefactos: http://127.0.0.1:8000/api/health
+
+### Servicios de la API
+
+| Endpoint | Función |
+|---|---|
+| GET /api/health | Comprobar disponibilidad de artefactos |
+| GET /api/modelos | Consultar métricas de los modelos |
+| GET /api/territorios | Consultar cobertura territorial y temporal |
+| GET /api/riesgo | Obtener puntuación histórica de riesgo |
+| GET /api/impacto | Consultar estimaciones de afectación |
+
+Las consultas de riesgo están disponibles desde el 31 de enero
+de 2022 hasta el 18 de agosto de 2025. El sistema identifica
+si cada observación corresponde a entrenamiento, validación
+o evaluación retrospectiva.
+
+### Validación técnica
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Validación local del 10/12/2026:
+
+- 24 pruebas automatizadas aprobadas.
+- Ejecución local de las 22 celdas de código de ML 04, ML 05 y ML 06.
+- Tiempo total medido: 240,89 segundos.
+- Reproducción de las métricas y del umbral del modelo de riesgo.
+- Verificación SHA-256 de los datasets asociados a los modelos.
+- Comprobación del contrato de variables predictoras.
+- Conservación de los artefactos originales durante la validación.
+
+Entorno utilizado: Python 3.14.5, pandas 3.1.1,
+NumPy 2.5.5, scikit-learn 1.9.1,
+joblib 1.6.0, FastAPI 0.167.0 y Uvicorn 0.56.0.
+
+Las pruebas de API emplean modelos ficticios controlados
+para validar el software sin distribuir los datos históricos.
+La ejecución de los modelos reales requiere los archivos locales.
+
+### Limitaciones
+
+- El prototipo permite consultas históricas, no pronósticos
+  operativos en tiempo real.
+- Las puntuaciones de riesgo no cuentan con calibración
+  independiente.
+- Los modelos de hectáreas y nivel de afectación se aplican
+  sobre incendios registrados.
+- El modelo de hectáreas presenta capacidad explicativa limitada.
+- El modelo de riesgo presenta una proporción elevada de
+  falsos positivos.
+- Los resultados de 2025 fueron consultados durante el desarrollo;
+  no constituyen una evaluación externa completamente ciega.
+- Las 206 categorías territoriales originales corresponden
+  a 198 pares normalizados por nombre. Su correspondencia
+  mediante códigos DPA queda pendiente de validación.
+- La ampliación con datos de 2026 constituye una mejora
+  independiente y todavía no forma parte del prototipo.
+- No se redistribuyen los datasets ni los modelos entrenados.
+- Los resultados no constituyen alertas oficiales de emergencia.
+
+Fuentes: Secretaría Nacional de Gestión de Riesgos y Open-Meteo.
+Consultar [data/README.md](data/README.md) para conocer las
+condiciones de acceso, atribución y publicación.
+
+Seguimiento: [HU-05 en Trello](https://trello.com/c/bVo6QkCa).

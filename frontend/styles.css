@@ -1,0 +1,384 @@
+:root {
+    --forest: #153e30;
+    --green: #287653;
+    --light-green: #e8f3ec;
+    --background: #f4f7f5;
+    --surface: #ffffff;
+    --text: #21352b;
+    --muted: #65766d;
+    --border: #dce5df;
+    --warning: #925a19;
+    --danger: #a33f3f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+.header {
+    background: linear-gradient(120deg, #102e24, #245b43);
+    color: white;
+    padding: 36px 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.header h1 {
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1.2;
+    margin: 8px 0;
+    letter-spacing: -1.5px;
+}
+
+.header p {
+    margin: 0;
+    color: #cce0d4;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #a7d8ba;
+}
+
+.status {
+    padding: 8px 16px;
+    border: 1px solid #81aa92;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.navigation {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: var(--forest);
+    text-decoration: none;
+    padding: 16px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navigation a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+section {
+    margin: 36px 0;
+    scroll-margin-top: 24px;
+}
+
+.section-label {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 6px 0 18px;
+}
+
+h3 {
+    margin: 6px 0 16px;
+}
+
+.metrics-grid,
+.models-grid,
+.results-grid,
+.form-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.models-grid,
+.form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card,
+.panel {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    min-width: 0;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card strong {
+    display: block;
+    font-size: 32px;
+    color: var(--forest);
+    margin: 8px 0;
+}
+
+small,
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.notice {
+    margin-top: 20px;
+    padding: 16px;
+    border-left: 3px solid var(--green);
+    background: var(--light-green);
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+select,
+input,
+button {
+    font: inherit;
+}
+
+select,
+input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px;
+    border: 1px solid #cbd8ce;
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+}
+
+button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+    background: var(--forest);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid #61aa84;
+    outline-offset: 3px;
+}
+
+.result {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.result-line {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-line:last-child {
+    border-bottom: none;
+}
+
+.priority {
+    color: var(--warning);
+    font-weight: bold;
+}
+
+.no-priority {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.error {
+    color: var(--danger);
+}
+
+footer {
+    padding: 32px 0;
+    background: var(--forest);
+    color: white;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+footer small {
+    color: #b9d2c3;
+}
+
+@media (max-width: 850px) {
+    .metrics-grid,
+    .models-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .metrics-grid,
+    .models-grid,
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-content {
+        gap: 12px;
+    }
+
+    .card,
+    .panel {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Ajustes de identidad visual de ForestGuard */
+
+:root {
+    --forest: #173c2d;
+    --green: #286748;
+    --background: #f3f5f2;
+    --text: #24342b;
+    --muted: #627168;
+    --border: #dce3dc;
+}
+
+.header {
+    background: var(--forest);
+    padding: 24px 0;
+}
+
+.header h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin: 4px 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.navigation a {
+    font-weight: 500;
+}
+
+.card,
+.panel {
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.card strong {
+    font-size: 30px;
+    font-variant-numeric: tabular-nums;
+}
+
+.section-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 24px;
+    letter-spacing: -.4px;
+}
+
+.notice {
+    background: #e9efe9;
+    border-left: 2px solid var(--green);
+    font-size: 13px;
+}
+
+.result-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.result-line strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.priority,
+.no-priority {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+button {
+    border-radius: 6px;
+}
+
+footer {
+    padding: 24px 0;
+}
