@@ -476,3 +476,22 @@ Consultar [data/README.md](data/README.md) para conocer las
 condiciones de acceso, atribución y publicación.
 
 Seguimiento: [HU-05 en Trello](https://trello.com/c/bVo6QkCa).
+
+
+### Validación posterior a la integración de ramas — 11/12/2026
+
+Tras integrar `develop` y resolver el conflicto del README en el commit
+`1f6fc9f`, Sebastián reportó **46 de 46 pruebas automatizadas aprobadas**,
+sin errores ni pruebas omitidas, dependencias sin incompatibilidades y
+comprobaciones satisfactorias de la integración BD 04 → ML 06 y de la API.
+
+Fuente: [resultado reportado por el Developer en el PR #19](https://github.com/cgarnica-dev/dataflow-ml/pull/19#issuecomment-7642140909).
+Este resultado corresponde a esa ejecución local; la actualización documental
+no implica una nueva ejecución de las pruebas por el Product Owner.
+
+Se distingue de la revisión independiente anterior de José sobre `5e89222`:
+26 pruebas aprobadas y 1 omitida por ausencia del snapshot histórico.
+La reproducción histórica reutilizó el clima de referencia de 201 cantones
+y contrastó cinco cantones en vivo. Se mantienen las limitaciones de
+redistribución de datos y de validación predictiva documentadas en el
+[issue #11](https://github.com/cgarnica-dev/dataflow-ml/issues/11).
