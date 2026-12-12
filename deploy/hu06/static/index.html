@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForestGuard · Riesgo de incendios forestales</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🌲 ForestGuard</h1>
+  <p>Estimación del riesgo de incendios forestales en Ecuador · Proyecto Integrador UIDE · Avance III</p>
+</header>
+<main>
+  <section class="card">
+    <h2>¿Qué predice este modelo?</h2>
+    <p>Dadas las condiciones meteorológicas de un cantón en una fecha, el modelo
+    (<strong id="modelo">…</strong>, cargado desde <code id="origen">Amazon S3</code>) clasifica si ese día
+    presenta <strong>riesgo de incendio forestal registrado (1)</strong> o <strong>sin riesgo (0)</strong>,
+    y entrega la probabilidad estimada.</p>
+    <p class="nota">Entrada: ubicación, fecha y 9 variables climáticas. Salida: clase y probabilidad.</p>
+  </section>
+
+  <section class="card">
+    <h2>Datos de entrada</h2>
+    <form id="form">
+      <fieldset><legend>Ubicación y fecha</legend>
+        <label>Fecha<input type="date" name="fecha" required></label>
+        <label>Provincia<select name="provincia" id="provincia" required></select></label>
+        <label>Cantón<select name="canton" id="canton" required></select></label>
+        <label>Latitud<input type="number" step="any" name="latitud" required></label>
+        <label>Longitud<input type="number" step="any" name="longitud" required></label>
+      </fieldset>
+      <fieldset><legend>Clima del día</legend>
+        <label>Temperatura media (°C)<input type="number" step="any" name="temperatura_media" required></label>
+        <label>Humedad media (%)<input type="number" step="any" name="humedad_media" required></label>
+        <label>Precipitación (mm)<input type="number" step="any" name="precipitacion" required></label>
+        <label>Viento máx. (km/h)<input type="number" step="any" name="viento_max" required></label>
+      </fieldset>
+      <fieldset><legend>Memoria climática</legend>
+        <label>Precipitación 7 días (mm)<input type="number" step="any" name="precip_7d" required></label>
+        <label>Precipitación 30 días (mm)<input type="number" step="any" name="precip_30d" required></label>
+        <label>Días sin lluvia<input type="number" step="1" min="0" name="dias_sin_lluvia" required></label>
+        <label>Temp. media 7 días (°C)<input type="number" step="any" name="temp_7d" required></label>
+        <label>Humedad media 7 días (%)<input type="number" step="any" name="humedad_7d" required></label>
+      </fieldset>
+      <div class="acciones">
+        <button type="button" id="ejemplo" class="sec">Cargar ejemplo</button>
+        <button type="submit">Predecir</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="resultado" hidden>
+    <h2>Resultado</h2>
+    <div id="badge"></div>
+    <p>Probabilidad estimada de incendio: <strong id="prob"></strong></p>
+    <details><summary>Datos enviados al modelo</summary><pre id="entradas"></pre></details>
+  </section>
+</main>
+<footer>FastAPI · Amazon EC2 · Amazon S3 · IAM</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
