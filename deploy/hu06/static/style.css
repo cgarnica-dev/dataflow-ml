@@ -1,0 +1,20 @@
+:root{--v:#1f6f43;--vc:#e8f3ec;--r:#b3261e;--rc:#fdecea}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f5f7f6;color:#1d2b24}
+header{background:var(--v);color:#fff;padding:24px 20px;text-align:center}
+header h1{margin:0 0 4px}header p{margin:0;opacity:.9}
+main{max-width:860px;margin:20px auto;padding:0 16px;display:grid;gap:16px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{margin-top:0;color:var(--v)}
+fieldset{border:1px solid #d5ded9;border-radius:8px;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+legend{padding:0 6px;font-weight:600;color:var(--v)}
+label{display:flex;flex-direction:column;font-size:.9rem;gap:4px}
+input,select{padding:8px;border:1px solid #b9c7c0;border-radius:6px;font-size:1rem}
+.acciones{display:flex;gap:10px;justify-content:flex-end}
+button{background:var(--v);color:#fff;border:0;padding:10px 22px;border-radius:8px;font-size:1rem;cursor:pointer}
+button.sec{background:#fff;color:var(--v);border:1px solid var(--v)}
+.nota{color:#5b6b63;font-size:.9rem}
+#badge{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;font-size:1.1rem;margin-bottom:10px}
+#badge.alto{background:var(--rc);color:var(--r)}#badge.bajo{background:var(--vc);color:var(--v)}
+pre{background:#f1f4f2;padding:10px;border-radius:6px;overflow:auto}
+footer{text-align:center;color:#6b7a72;padding:20px;font-size:.85rem}
