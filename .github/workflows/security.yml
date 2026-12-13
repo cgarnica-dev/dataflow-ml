@@ -1,0 +1,61 @@
+name: ForestGuard security
+
+on:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+  schedule:
+    - cron: '25 10 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  publication:
+    name: Publication policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python scripts/check_publication.py
+  dependencies:
+    name: Dependency audit (${{ matrix.manifest }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest: [requirements.txt, deploy/hu06/requirements.txt]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Audit resolved requirements
+        env:
+          MANIFEST: ${{ matrix.manifest }}
+        run: |
+          python -m pip --disable-pip-version-check install --only-binary=:all: --no-deps 'pip==26.2'
+          python -m pip --version
+          python -m pip install --only-binary=:all: 'pip-audit==2.10.1'
+          report="$RUNNER_TEMP/forestguard-resolved.json"
+          pins="$RUNNER_TEMP/forestguard-resolved.txt"
+          python -m pip install --dry-run --ignore-installed --only-binary=:all: \
+            --report "$report" -r "$MANIFEST"
+          python - "$report" "$pins" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          with Path(sys.argv[2]).open("w", encoding="utf-8") as output:
+              for package in report["install"]:
+                  info = package["metadata"]
+                  output.write(f"{info['name']}=={info['version']}\n")
+          PY
+          python -m pip_audit --strict --no-deps --disable-pip --progress-spinner off -r "$pins"

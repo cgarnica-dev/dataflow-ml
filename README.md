@@ -207,6 +207,8 @@ Localmente, abrir los notebooks desde el repositorio.
 Para ejecutar los notebooks completos se recomienda Google Colab.
 BD 01 requiere acceso a la API y BD 04 puede consultar Open-Meteo
 si no dispone de clima local.
+Para BD 01 y BD 04, prepara una copia del código y conserva la misma raíz de datos
+para BD 01, BD 02 y BD 04. Sigue el [arranque de Fase 4 en Colab](docs/fase4-controles-seguridad.md#arranque-en-colab).
 
 ML 04, ML 05 y ML 06 utilizan una raíz común configurable
 mediante FORESTGUARD_ROOT. Requieren una copia completa

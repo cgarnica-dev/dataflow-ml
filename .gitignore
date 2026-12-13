@@ -9,3 +9,10 @@ data/raw/
 data/processed/
 models/
 *.log
+*.[cC][sS][vV]
+*.[jJ][oO][bB][lL][iI][bB]
+*.[pP][kK][lL]
+*.[pP][iI][cC][kK][lL][eE]
+*.[pP][aA][rR][qQ][uU][eE][tT]
+*.[xX][lL][sS][xX]
+.forestguard-checkpoints/
