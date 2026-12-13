@@ -114,15 +114,17 @@ class SecurityControls(unittest.TestCase):
             for name, payload in fixtures.items():
                 blob = git("hash-object", "-w", "--stdin", input=payload).decode().strip()
                 git("update-index", "--add", "--cacheinfo", f"100644,{blob},{name}")
-            result = subprocess.run([sys.executable, str(REPO / "scripts/check_publication.py")],
-                                    cwd=root, env=env, capture_output=True, encoding="utf-8")
+            env.pop("PYTHONIOENCODING", None)
+            result = subprocess.run(
+                [sys.executable, "-X", "utf8=0", str(REPO / "scripts/check_publication.py")],
+                cwd=root, env=env, capture_output=True, encoding="utf-8",
+            )
             self.assertEqual(result.returncode, 1, result.stderr)
-            self.assertIn("Hallazgos: 4.", result.stdout)
+            self.assertIn("Archivos del índice: 6. Hallazgos: 4.", result.stdout)
             for name in list(fixtures)[:4]:
                 self.assertIn(name, result.stdout)
             self.assertNotIn(".env.example", result.stdout)
             self.assertNotIn("valid.ipynb", result.stdout)
-            print(result.stdout, end="")
 
     def test_clean_notebook_session_resolves_separate_code_and_data_roots(self):
         with TemporaryDirectory() as folder:
